@@ -51,13 +51,16 @@ followed, the next agent's first read shows it.
 ## 30-second quick start
 
 ```bash
-# 1. Put the template in your project root — merge it if you already have an AGENTS.md
+# 1. In your project root, with no AGENTS.md yet
 curl -fsSL https://raw.githubusercontent.com/ymchominzzo/codebase-tree-memory/main/AGENTS.md \
-  -o /tmp/codebase-tree-memory.md && cat /tmp/codebase-tree-memory.md >> AGENTS.md
+  -o AGENTS.md
 
 # 2. Give the map a home
 mkdir -p .agent-memory
 ```
+
+Already have an `AGENTS.md`? Append the rules without the template's header comment:
+`curl -fsSL https://raw.githubusercontent.com/ymchominzzo/codebase-tree-memory/main/AGENTS.md | tail -n +3 >> AGENTS.md`
 
 Then say this to your agent, once:
 

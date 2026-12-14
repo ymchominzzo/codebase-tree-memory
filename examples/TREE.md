@@ -15,7 +15,7 @@ Two flows, each read top-down: **entry → gate → logic → schema → side ef
  └─ POST /api/orders                       server/routes/orders.ts        (export: createOrderRoute)
      ├─ Gate    requireVerifiedUser        server/auth/middleware.ts      (JWT → user doc, 401 if unverified)
      │          rateLimit(20/min, user)    server/auth/rateLimit.ts
-     ├─ Logic   reserveCredit(userId, amt)`server/orders/reserve.ts      (throws INSUFFICIENT_CREDIT)
+     ├─ Logic   reserveCredit(userId, amt) server/orders/reserve.ts     (throws INSUFFICIENT_CREDIT)
      │          createOrder(input)         server/orders/create.ts
      ├─ Schema  users/{uid}                read/write: creditBalance, status
      │          orders/{orderId}           write: userId, amount, status, createdAt
